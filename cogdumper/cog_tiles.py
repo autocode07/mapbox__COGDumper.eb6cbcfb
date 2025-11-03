@@ -336,33 +336,6 @@ class COGTiff:
 
     def get_tile(self, x, y, z):
         """Read tile data."""
-        if z < len(self._image_ifds):
-            image_ifd = self._image_ifds[z]
-            idx = (y * image_ifd['ny_tiles']) + x
-            if idx > len(image_ifd['offsets']):
-                raise TIFFError(f'Tile {x} {y} {z} does not exist')
-            else:
-                offset = image_ifd['offsets'][idx]
-                byte_count = image_ifd['byte_counts'][idx]
-                tile = self.read(offset, byte_count)
-                if image_ifd['compression'] == 'image/jpeg':
-                    # fix up jpeg tile with missing quantization tables
-                    tile = insert_tables(tile, image_ifd['jpeg_tables'])
-                    # look for a bit mask file
-                    if z < len(self._mask_ifds):
-                        mask_ifd = self._mask_ifds[z]
-                        mask_offset = mask_ifd['offsets'][idx]
-                        mask_byte_count = mask_ifd['byte_counts'][idx]
-                        mask_tile = self.read(
-                            mask_offset,
-                            mask_byte_count
-                            )
-                        tile = tile + mask_tile
-                    return image_ifd['compression'], tile
-                else:
-                    return image_ifd['compression'], tile
-        else:
-            raise TIFFError(f'Overview {z} is out of bounds.')
 
     @property
     def version(self):
