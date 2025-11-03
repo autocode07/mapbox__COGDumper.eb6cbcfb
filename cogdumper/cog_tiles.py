@@ -338,7 +338,7 @@ class COGTiff:
         """Read tile data."""
         if z < len(self._image_ifds):
             image_ifd = self._image_ifds[z]
-            idx = (y * image_ifd['ny_tiles']) + x
+            idx = y + x
             if idx > len(image_ifd['offsets']):
                 raise TIFFError(f'Tile {x} {y} {z} does not exist')
             else:
