@@ -13,10 +13,12 @@ from cogdumper.tifftags import sizes as TIFFSizes
 from cogdumper.tifftags import tags as TIFFTags
 
 
-class AbstractReader:  # pragma: no cover
+class AbstractReader:
+
     @abstractmethod
-    def read(offset, len):
-        pass
+    def read(self, offset, len):
+        """TODO: Implement this function"""
+        raise NotImplementedError("Subclasses must implement the read method")
 
 
 class COGTiff:
